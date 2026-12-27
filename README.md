@@ -7,6 +7,18 @@ Lido and K1x. Don't rebuild it. This repo is only the 10% that's actually
 yours: comparing prior-year ending basis to this year's beginning basis,
 flagging mismatches, and drafting the client email when something's off.
 
+**At a glance**
+
+- **Problem:** in a tax-prep workflow, a partner's beginning capital on this
+  year's K-1 should match last year's ending balance. When it doesn't, someone
+  has to catch it and email the client.
+- **Approach:** buy extraction, build only the check. A small Python package
+  (standard library only) with a CLI and a local Flask review page.
+- **Result:** three flag types, draft client emails, and a ledger that carries
+  each year's ending basis forward. 14 unit tests, run with `python -m pytest`.
+- **Status:** working end to end on mock vendor data; the real extraction API
+  is not connected yet (see below).
+
 ## What it does
 
 For each K-1:
@@ -66,6 +78,13 @@ written to `examples/outbox/`.
 Run it again and it'll also update `examples/ledger.csv` with the 2025
 ending basis, so a 2026 K-1 for the same partner/partnership would compare
 against that.
+
+## Run the tests
+
+```bash
+pip install pytest
+python -m pytest -q   # 14 tests
+```
 
 ## Web UI
 
